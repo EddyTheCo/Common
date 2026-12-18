@@ -20,6 +20,12 @@ on:
       cmakeArgs:
         default: ''
         type: string
+      ndkVersion:
+        default: 'r26b'
+        type: string
+      jdkVersion:
+        default: '17'
+        type: string
     secrets:
       QT_ANDROID_KEYSTORE_STORE_PASS:
         required: true
@@ -43,7 +49,7 @@ jobs:
         id: setup-jdk
         with:
           distribution: 'oracle'
-          java-version: '17'
+          java-version: ${{ inputs.jdkVersion }}
 
       - name: Configure SDK
         uses: android-actions/setup-android@v3
@@ -53,7 +59,7 @@ jobs:
         uses: nttld/setup-ndk@v1
         id: setup-ndk
         with:
-          ndk-version: r26b
+          ndk-version: ${{ inputs.ndkVersion }}
           add-to-path: false
           link-to-sdk: true
 
