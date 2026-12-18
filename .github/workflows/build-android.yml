@@ -52,7 +52,7 @@ jobs:
           java-version: ${{ inputs.jdkVersion }}
 
       - name: Configure SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         id: setup-sdk
 
       - name: Configure NDK
