@@ -11,6 +11,9 @@ on:
       qtVersion:
         default: '6.8.1'
         type: string
+      aptPackages:
+        default: ''
+        type: string
 
 jobs:
   build_test_package:
@@ -42,7 +45,7 @@ jobs:
         if: startsWith(inputs.os, 'ubuntu')
         run: |
           sudo apt-get update
-          sudo apt-get install ninja-build cmake doxygen pipx clang-tidy
+          sudo apt-get install ninja-build cmake doxygen pipx clang-tidy ${{ inputs.aptPackages }}
           pipx install doxyqml
           
       - name: Install dependencies on macos
