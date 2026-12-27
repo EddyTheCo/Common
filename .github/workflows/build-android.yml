@@ -20,6 +20,18 @@ on:
       cmakeArgs:
         default: ''
         type: string
+      ndkVersion:
+        default: 'r26b'
+        type: string
+      jdkVersion:
+        default: '17'
+        type: string
+      aqtVersion:
+        default: '==3.1.*'
+        type: string
+      qtHost:
+        default: 'linux'
+        type: string
     secrets:
       QT_ANDROID_KEYSTORE_STORE_PASS:
         required: true
@@ -43,24 +55,24 @@ jobs:
         id: setup-jdk
         with:
           distribution: 'oracle'
-          java-version: '17'
+          java-version: ${{ inputs.jdkVersion }}
 
       - name: Configure SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         id: setup-sdk
 
       - name: Configure NDK
         uses: nttld/setup-ndk@v1
         id: setup-ndk
         with:
-          ndk-version: r26b
+          ndk-version: ${{ inputs.ndkVersion }}
           add-to-path: false
           link-to-sdk: true
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          aqtversion: '==3.1.*'
+          aqtversion: ${{ inputs.aqtVersion }}
           version: ${{ inputs.qtVersion }}
           host: 'linux'
           target: 'desktop'
@@ -70,9 +82,9 @@ jobs:
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          aqtversion: '==3.1.*'
+          aqtversion: ${{ inputs.aqtVersion }}
           version: ${{ inputs.qtVersion }}
-          host: 'linux'
+          host: ${{ inputs.qtHost }}
           target: 'android'
           arch: ${{ inputs.qtArch }}
           modules: ${{ inputs.qtModules }}
